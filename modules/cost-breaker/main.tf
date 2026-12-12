@@ -17,7 +17,7 @@ terraform {
   required_providers {
     aws = {
       source                = "hashicorp/aws"
-      version               = "~> 5.60"
+      version               = "~> 6.0"
       configuration_aliases = [aws.us_east_1]
     }
     archive = {
@@ -210,7 +210,7 @@ resource "aws_lambda_function" "breaker" {
   provider         = aws.us_east_1
   function_name    = "${var.name}-breaker"
   role             = aws_iam_role.breaker.arn
-  runtime          = "nodejs22.x"
+  runtime          = "nodejs24.x"
   handler          = "index.handler"
   filename         = data.archive_file.breaker.output_path
   source_code_hash = data.archive_file.breaker.output_base64sha256
